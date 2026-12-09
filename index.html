@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172036">
   <meta name="supabase-url" content="https://ihrchomodkrlzzvomtyz.supabase.co">
-  <meta name="supabase-key" content="sb_publishable_zbhjqxja3qMd3mWOcyU1_w_TWhMLqJc">
+  <meta name="supabase-key" content="DIEN_KHOA_ANON_HOAC_PUBLISHABLE">
   <title>Plaza · Kiểm tra kỹ thuật</title>
 <style>
 :root{font-family:"Inter",system-ui,sans-serif;color:#172036;background:#f5f7fb;font-synthesis:none;--nav:#172036;--accent:#334bb2;--muted:#616d81;--line:#e0e5ee;--card:#fff;--radius:16px}
@@ -555,12 +555,12 @@ window.addEventListener('focus', () => {
 async function init() {
   const project = document.querySelector('meta[name="supabase-url"]').content.trim();
   const key = document.querySelector('meta[name="supabase-key"]').content.trim();
-  if (!project || !key || key === 'sb_publishable_zbhjqxja3qMd3mWOcyU1_w_TWhMLqJc') {
+  if (!project || !key) {
     throw new Error('Hãy điền Project URL và khóa anon hoặc publishable vào đầu tệp index.html.');
   }
   let legacyRole;
   try { legacyRole = JSON.parse(atob(key.split('.')[1].replaceAll('-', '+').replaceAll('_', '/'))).role; } catch {}
-  if (!key.startsWith('sb_publishable_') && legacyRole !== 'anon') {
+  if (!/^sb_publishable_[A-Za-z0-9_-]{20,}$/.test(key) && legacyRole !== 'anon') {
     throw new Error('Chỉ sử dụng khóa publishable hoặc anon.');
   }
   db = supabase.createClient(project, key, { auth: { storageKey: 'plaza-static-auth', detectSessionInUrl: false } });
@@ -570,5 +570,5 @@ async function init() {
 }
 init().catch(error => { root.textContent = 'Không thể tải ứng dụng. ' + error.message; });
 
-</script></body>
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a673f5e73ac109e7',t:'MTc5NjgxODc5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a673f5e73ac109e7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
