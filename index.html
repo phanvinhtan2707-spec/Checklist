@@ -554,7 +554,7 @@ window.addEventListener('focus', () => {
 });
 async function init() {
   const project = document.querySelector('meta[name="supabase-url"]').content.trim();
-  const key = document.querySelector('meta[<meta name="supabase-key" content="sb_publishable_zbhjqxja3qMd3mWOcyU1_w_TWhMLqJc">]').content.trim();
+  const key = document.querySelector('meta[name="supabase-key"]').content.trim();('meta[name="supabase-key"]').content.trim();('meta[<meta name="supabase-key" content="sb_publishable_zbhjqxja3qMd3mWOcyU1_w_TWhMLqJc">]').content.trim();
   if (!project || !key) {
     throw new Error('Hãy điền Project URL và khóa anon hoặc publishable vào đầu tệp index.html.');
   }
